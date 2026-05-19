@@ -1,0 +1,6 @@
+{
+  "name": "El Multiverso del AFND",
+  "description": "Una aplicación educativa interactiva para explorar Automatas Finitos No Deterministas (AFND), su conversión a AFD y el concepto del multiverso de estados paralelos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

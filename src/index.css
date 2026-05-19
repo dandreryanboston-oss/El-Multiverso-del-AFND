@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "JetBrains Mono", "Share Tech Mono", ui-monospace, sans-serif;
+  --font-display: "Orbitron", "JetBrains Mono", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-cyber-bg: #05070a;
+  --color-cyber-card: #070c14;
+  --color-cyber-green: #22c55e;
+  --color-cyber-blue: #00f3ff;
+  --color-cyber-pink: #0891b2;
+  --color-cyber-yellow: #eab308;
+  --color-cyber-red: #ef4444;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cyber-bg);
+    color: #cffafe;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Custom glowing effects for the cyber theme */
+.glow-green {
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+}
+
+.glow-pink {
+  box-shadow: 0 0 20px rgba(8, 145, 178, 0.4);
+  text-shadow: 0 0 10px rgba(8, 145, 178, 0.6);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+}
+
+/* Glassmorphism cyber panels and rails */
+.cyber-panel {
+  background: rgba(7, 12, 20, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 243, 255, 0.12);
+  border-top: 3px solid rgba(0, 243, 255, 0.45);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+.cyber-panel-green {
+  background: rgba(7, 12, 20, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-top: 3px solid rgba(34, 197, 94, 0.5);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+.cyber-panel-pink {
+  background: rgba(7, 12, 20, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(8, 145, 178, 0.2);
+  border-top: 3px solid rgba(8, 145, 178, 0.5);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* Dot matrix immersive background layout overlay */
+.cyber-grid {
+  background-image: radial-gradient(circle at 2px 2px, rgba(0, 243, 255, 0.08) 1.5px, transparent 0);
+  background-size: 32px 32px;
+}
+
+/* Scanline screen static effect */
+.scanline {
+  position: relative;
+}
+.scanline::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 243, 255, 0.05) 50%);
+  z-index: 10;
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+/* Key glow pulses */
+@keyframes cyber-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.01);
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
+  }
+}
+
+.animate-pulse-cyber {
+  animation: cyber-pulse 2.5s infinite ease-in-out;
+}
+
+/* Scrollbar tweaks */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #05070a;
+}
+::-webkit-scrollbar-thumb {
+  background: #0f172a;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 243, 255, 0.1);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1e293b;
+}
+
